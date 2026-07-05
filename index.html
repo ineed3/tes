@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireHolic — Painel de Revenda de Seguidores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deepest: #04040a;
+            --bg-surface: #0b0b16;
+            --bg-elevated: #121220;
+            --bg-hover: #1a1a2c;
+            --purple-300: #c4b5fd;
+            --purple-400: #a78bfa;
+            --purple-500: #8b5cf6;
+            --purple-600: #7c3aed;
+            --purple-700: #6d28d9;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-subtle: rgba(139, 92, 246, 0.08);
+            --border-medium: rgba(139, 92, 246, 0.18);
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --shadow-card: 0 2px 20px rgba(0, 0, 0, 0.6);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-deepest);
+            color: var(--text-primary);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--purple-700); border-radius: 10px; }
+
+        /* NAVBAR */
+        .navbar-top {
+            background: rgba(11, 11, 22, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.9rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 1rem;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        .navbar-brand img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        .navbar-brand span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -1px;
+            color: #fff;
+        }
+        .navbar-brand span b {
+            color: var(--purple-400);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .nav-link-item {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.88rem;
+            transition: var(--transition-fast);
+            cursor: pointer;
+        }
+        .nav-link-item:hover {
+            color: #fff;
+            background: var(--bg-hover);
+        }
+        .btn-nav-outline {
+            border: 2px solid var(--purple-500);
+            color: var(--purple-400);
+            background: transparent;
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.88rem;
+        }
+        .btn-nav-outline:hover {
+            background: var(--purple-600);
+            color: #fff;
+            border-color: var(--purple-600);
+        }
+        .btn-nav-solid {
+            background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
+            border: none;
+            color: #fff;
+            padding: 0.5rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.88rem;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.25);
+        }
+        .btn-nav-solid:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.45);
+            transform: translateY(-1px);
+        }
+        .user-menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-medium);
+            background: var(--bg-elevated);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.88rem;
+            transition: var(--transition-fast);
+        }
+        .user-menu-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--purple-500);
+        }
+        .user-menu-btn img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--purple-500);
+        }
+
+        /* MAIN CONTAINER */
+        .container-main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* PAGE */
+        .page {
+            display: none;
+            animation: fadeSlide 0.35s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+        .card:hover {
+            border-color: var(--border-medium);
+        }
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.2rem 1.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* STAT CARDS */
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+        .stat-card:hover {
+            border-color: var(--purple-500);
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-3px);
+        }
+        .stat-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            position: relative;
+            background: linear-gradient(135deg, #fff, var(--purple-300));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin: 0;
+            position: relative;
+        }
+        .stat-card .stat-icon {
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            font-size: 2.5rem;
+            opacity: 0.06;
+        }
+
+        /* TABLE */
+        .table {
+            margin-bottom: 0;
+            color: var(--text-primary);
+        }
+        .table th {
+            background: var(--bg-elevated);
+            border: none;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.85rem 1.2rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .table td {
+            padding: 0.85rem 1.2rem;
+            vertical-align: middle;
+            border-color: var(--border-subtle);
+            font-size: 0.86rem;
+        }
+        .table-hover tbody tr:hover {
+            background: var(--bg-hover);
+        }
+        .status-badge {
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .status-completed {
+            background: rgba(16, 185, 129, 0.12);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .status-processing {
+            background: rgba(245, 158, 11, 0.12);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .status-pending {
+            background: rgba(59, 130, 246, 0.12);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .status-cancelled {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* BUTTONS */
+        .btn {
+            border-radius: 50px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            transition: var(--transition-fast);
+            font-size: 0.88rem;
+        }
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
+            border: none;
+            color: #fff;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.2);
+        }
+        .btn-purple:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .btn-outline-purple {
+            border: 2px solid var(--purple-500);
+            color: var(--purple-400);
+            background: transparent;
+        }
+        .btn-outline-purple:hover {
+            background: var(--purple-600);
+            color: #fff;
+            border-color: var(--purple-600);
+        }
+        .btn-sm {
+            padding: 0.38rem 0.9rem;
+            font-size: 0.78rem;
+        }
+        .btn-lg {
+            padding: 0.8rem 2rem;
+            font-size: 0.95rem;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            border: none;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe57;
+            color: #fff;
+        }
+
+        /* FORMS */
+        .form-control,
+        .form-select {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-medium);
+            border-radius: 50px;
+            padding: 0.65rem 1.2rem;
+            color: #fff;
+            transition: var(--transition-fast);
+            font-size: 0.88rem;
+        }
+        .form-control:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--purple-500);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.08);
+            background: var(--bg-elevated);
+            color: #fff;
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.2px;
+        }
+
+        /* MODAL */
+        .modal-content {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+        }
+        .modal-body {
+            padding: 1.5rem;
+        }
+        .modal-footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.25rem 1.5rem;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 4.5rem 1.5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.05) 0%, transparent 60%);
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 30%, var(--purple-300) 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        /* SUPPORT BANNER */
+        .support-banner img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            max-height: 220px;
+            object-fit: cover;
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.25rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        /* BADGE */
+        .badge-info-tag {
+            background: rgba(139, 92, 246, 0.12);
+            color: var(--purple-400);
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* GRID SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .service-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+        .service-item:hover {
+            border-color: var(--purple-500);
+            box-shadow: var(--shadow-glow);
+        }
+        .service-item .price {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--purple-300);
+        }
+        .service-item .price small {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-top {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0.75rem 1rem;
+            }
+            .nav-links {
+                gap: 0.2rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .stat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-top">
+        <a class="navbar-brand" href="#" onclick="navigateTo('home')">
+            <img src="https://i.imgur.com/39kFrCE.png" alt="FireHolic">
+            <span>Fire<b>Holic</b></span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a class="nav-link-item" href="#" onclick="navigateTo('home')">Início</a>
+            <a class="nav-link-item" href="#" onclick="navigateTo('services')">Serviços</a>
+            <a class="nav-link-item" href="#" onclick="navigateTo('support')">Suporte</a>
+            <span id="navAuthArea">
+                <button class="btn-nav-outline ms-2" onclick="openModal('loginModal')">Entrar</button>
+                <button class="btn-nav-solid ms-1" onclick="openModal('registerModal')">Cadastrar</button>
+            </span>
+            <span id="navUserArea" style="display:none;">
+                <div class="dropdown d-inline-block ms-2">
+                    <button class="user-menu-btn dropdown-toggle" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=User&background=7c3aed&color=fff&size=28&bold=true" id="navAvatar">
+                        <span id="navUserName">Usuário</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end bg-dark border-secondary shadow-lg">
+                        <li><a class="dropdown-item text-light py-2" href="#" onclick="navigateTo('dashboard')"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                        <li><a class="dropdown-item text-light py-2" href="#" onclick="navigateTo('new-order')"><i class="bi bi-plus-circle me-2"></i>Novo Pedido</a></li>
+                        <li><a class="dropdown-item text-light py-2" href="#" onclick="navigateTo('orders')"><i class="bi bi-list-check me-2"></i>Meus Pedidos</a></li>
+                        <li><hr class="dropdown-divider border-secondary"></li>
+                        <li><a class="dropdown-item text-danger py-2" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Sair</a></li>
+                    </ul>
+                </div>
+            </span>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="container-main" id="pageContent">
+            <!-- HOME -->
+            <div class="page active" id="home-page">
+                <div class="hero">
+                    <h1>FireHolic</h1>
+                    <p>A plataforma mais completa para revenda de seguidores e engajamento em redes sociais.</p>
+                    <div class="d-flex gap-2 justify-content-center flex-wrap">
+                        <button class="btn btn-purple btn-lg" onclick="openModal('registerModal')">Criar Conta</button>
+                        <button class="btn btn-outline-purple btn-lg" onclick="navigateTo('services')">Ver Serviços</button>
+                    </div>
+                </div>
+                <h4 class="text-center text-light mb-3">Plataformas Disponíveis</h4>
+                <div class="row g-3" id="publicServicesGrid"></div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="page" id="dashboard-page">
+                <h4 class="mb-3 text-light">Dashboard</h4>
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <i class="bi bi-cart-check stat-icon"></i>
+                        <h3 id="dashTotalOrders">0</h3>
+                        <p>Total de Pedidos</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="bi bi-check-circle stat-icon"></i>
+                        <h3 class="text-success" id="dashCompleted">0</h3>
+                        <p>Concluídos <span class="badge-info-tag" id="dashCompletedInfo"></span></p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="bi bi-arrow-repeat stat-icon"></i>
+                        <h3 class="text-warning" id="dashProcessing">0</h3>
+                        <p>Em Andamento</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="bi bi-hourglass-split stat-icon"></i>
+                        <h3 class="text-info" id="dashPending">0</h3>
+                        <p>Pendentes</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Pedidos Recentes</div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead><tr><th>ID</th><th>Serviço</th><th>Link</th><th>Qtd</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
+                            <tbody id="dashRecentOrders"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW ORDER -->
+            <div class="page" id="new-order-page">
+                <div class="card">
+                    <div class="card-header">Novo Pedido</div>
+                    <div class="card-body">
+                        <form id="newOrderForm" onsubmit="submitOrder(event)">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Plataforma</label>
+                                    <select class="form-select" id="serviceCategory" onchange="filterServices()">
+                                        <option value="">Selecione a plataforma</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Serviço</label>
+                                    <select class="form-select" id="serviceSelect" onchange="updateServiceDetails()" required>
+                                        <option value="">Selecione o serviço</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Link do Perfil / Post</label>
+                                <input type="url" class="form-control" id="orderLink" placeholder="https://instagram.com/seu_perfil" required>
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Quantidade</label>
+                                    <input type="number" class="form-control" id="orderQuantity" min="10" value="100" required oninput="calculateTotal()">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Valor Total</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-dark text-light border-secondary">R$</span>
+                                        <input type="text" class="form-control fw-bold" id="orderTotal" value="0.00" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-purple btn-lg w-100">Fazer Pedido — R$ <span id="submitPrice">0.00</span></button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">Detalhes do Serviço</div>
+                    <div class="card-body" id="serviceDetails">
+                        <p class="text-muted text-center">Selecione um serviço para ver os detalhes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ORDERS -->
+            <div class="page" id="orders-page">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Meus Pedidos</span>
+                        <select class="form-select form-select-sm w-auto" id="orderStatusFilter" onchange="filterOrders()">
+                            <option value="all">Todos</option>
+                            <option value="pending">Pendente</option>
+                            <option value="processing">Processando</option>
+                            <option value="completed">Completo</option>
+                            <option value="cancelled">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead><tr><th>ID</th><th>Data</th><th>Serviço</th><th>Link</th><th>Qtd</th><th>Valor</th><th>Status</th></tr></thead>
+                            <tbody id="ordersTableBodyLogado"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="page" id="services-page">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Catálogo de Serviços</span>
+                        <select class="form-select form-select-sm w-auto" id="serviceFilter" onchange="filterServicesTable()">
+                            <option value="all">Todas as Plataformas</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <div class="services-grid" id="servicesGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUPPORT -->
+            <div class="page" id="support-page">
+                <div class="card">
+                    <div class="card-header">Suporte FireHolic</div>
+                    <div class="card-body text-center">
+                        <div class="support-banner mb-4">
+                            <img src="https://i.imgur.com/BE157HG.jpeg" alt="Suporte FireHolic">
+                        </div>
+                        <h5 class="text-light mb-3">Precisa de ajuda?</h5>
+                        <p class="text-muted mb-4">Entre em contato conosco pelo WhatsApp. Nossa equipe está pronta para ajudar com qualquer dúvida ou problema.</p>
+                        <a href="https://wa.me/557182966970?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20FireHolic." target="_blank" class="btn btn-whatsapp btn-lg">
+                            <i class="bi bi-whatsapp"></i> +55 71 8296-6970
+                        </a>
+                        <p class="text-muted mt-3 small">Caso os seguidores não caiam, entre em contato imediatamente para verificarmos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">FireHolic</footer>
+
+    <!-- MODALS -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Entrar</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form id="loginForm" onsubmit="login(event)">
+                        <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" id="loginEmail" required></div>
+                        <div class="mb-3"><label class="form-label">Senha</label><input type="password" class="form-control" id="loginPassword" required></div>
+                        <button type="submit" class="btn btn-purple w-100">Entrar</button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center"><small class="text-muted">Não tem conta? <a href="#" style="color:var(--purple-400);" onclick="switchModal('registerModal')">Cadastre-se</a></small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Criar Conta</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form id="registerForm" onsubmit="register(event)">
+                        <div class="mb-3"><label class="form-label">Nome Completo</label><input type="text" class="form-control" id="regName" required></div>
+                        <div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" id="regEmail" required></div>
+                        <div class="mb-3"><label class="form-label">Telefone (WhatsApp)</label><input type="tel" class="form-control" id="regPhone" required></div>
+                        <div class="mb-3"><label class="form-label">Senha</label><input type="password" class="form-control" id="regPassword" minlength="6" required></div>
+                        <div class="mb-3"><label class="form-label">Confirmar Senha</label><input type="password" class="form-control" id="regConfirmPassword" minlength="6" required></div>
+                        <button type="submit" class="btn btn-purple w-100">Criar Conta</button>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center"><small class="text-muted">Já tem conta? <a href="#" style="color:var(--purple-400);" onclick="switchModal('loginModal')">Faça login</a></small></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js@1.12.0/src/toastify.min.js">
+    </script>
+    <script>
+        const WHATSAPP_NUMBER = '557182966970';
+        const WHATSAPP_MSG = 'Olá, vim pelo site da FireHolic.';
+
+        const mockServices = [
+            // Instagram
+            { category: 'Instagram', name: 'Seguidores', price: 22.00, min: 10, max: 50000,
+                desc: 'Seguidores reais e ativos' },
+            { category: 'Instagram', name: 'Curtidas', price: 8.00, min: 10, max: 30000,
+            desc: 'Curtidas em publicações' },
+            { category: 'Instagram', name: 'Visualizações', price: 5.00, min: 100, max: 200000,
+                desc: 'Visualizações em vídeos' },
+            { category: 'Instagram', name: 'Stories', price: 4.00, min: 100, max: 100000,
+                desc: 'Visualizações nos stories' },
+            { category: 'Instagram', name: 'Comentários', price: 25.00, min: 5, max: 5000,
+                desc: 'Comentários personalizados' },
+            { category: 'Instagram', name: 'Compartilhamentos (Shares)', price: 18.00, min: 10, max: 20000,
+                desc: 'Compartilhamentos em publicações' },
+            { category: 'Instagram', name: 'Repost', price: 15.00, min: 10, max: 10000,
+            desc: 'Repost de conteúdo' },
+            { category: 'Instagram', name: 'Contas Alcançadas (Alcance)', price: 12.00, min: 100, max: 500000,
+                desc: 'Alcance de contas' },
+            { category: 'Instagram', name: 'Impressões', price: 10.00, min: 100, max: 500000,
+                desc: 'Impressões em posts' },
+            { category: 'Instagram', name: 'Salvamentos (Saves)', price: 14.00, min: 10, max: 30000,
+                desc: 'Salvamentos em publicações' },
+            { category: 'Instagram', name: 'Votos em Enquete nos Stories', price: 6.00, min: 10, max: 50000,
+                desc: 'Votos em enquetes dos stories' },
+            // YouTube
+            { category: 'YouTube', name: 'Inscritos — Início Instantâneo', price: 35.90, min: 10, max: 100000,
+                desc: 'Inscritos com início instantâneo. Reposição de 7 dias.' },
+            { category: 'YouTube', name: 'Visualizações', price: 10.80, min: 100, max: 500000,
+                desc: 'Visualizações em vídeos' },
+            { category: 'YouTube', name: 'Curtidas Muito Rápidas', price: 38.98, min: 10, max: 50000,
+                desc: 'Curtidas entregues com alta velocidade' },
+            { category: 'YouTube', name: 'Curtidas em Comentários', price: 28.68, min: 5, max: 20000,
+                desc: 'Curtidas em comentários — Chame atenção do YouTuber preferido!' },
+            // TikTok
+            { category: 'TikTok', name: 'Seguidores', price: 20.00, min: 10, max: 100000,
+            desc: 'Seguidores TikTok' },
+            { category: 'TikTok', name: 'Curtidas', price: 7.00, min: 10, max: 50000, desc: 'Curtidas TikTok' },
+            { category: 'TikTok', name: 'Visualizações', price: 4.00, min: 100, max: 500000,
+                desc: 'Visualizações TikTok' },
+            // Facebook
+            { category: 'Facebook', name: 'Seguidores', price: 24.00, min: 10, max: 100000,
+                desc: 'Seguidores para página' },
+            { category: 'Facebook', name: 'Curtidas', price: 9.00, min: 10, max: 50000,
+            desc: 'Curtidas em página' },
+            // Telegram
+            { category: 'Telegram', name: 'Membros', price: 26.00, min: 10, max: 100000,
+                desc: 'Membros para canal/grupo' },
+            // X / Twitter
+            { category: 'X / Twitter', name: 'Seguidores', price: 16.00, min: 10, max: 50000,
+                desc: 'Seguidores X/Twitter' },
+            { category: 'X / Twitter', name: 'Curtidas', price: 6.00, min: 10, max: 50000,
+            desc: 'Curtidas X/Twitter' },
+            // Twitch
+            { category: 'Twitch', name: 'Seguidores', price: 30.00, min: 10, max: 50000,
+            desc: 'Seguidores Twitch' },
+            // Kwai
+            { category: 'Kwai', name: 'Seguidores', price: 16.00, min: 10, max: 100000, desc: 'Seguidores Kwai' },
+            // Kick
+            { category: 'Kick', name: 'Seguidores', price: 28.00, min: 10, max: 50000, desc: 'Seguidores Kick' },
+        ];
+
+        let currentUser = JSON.parse(localStorage.getItem('fhUser')) || null;
+        let userOrders = JSON.parse(localStorage.getItem('fhOrders')) || [];
+        let allUsers = JSON.parse(localStorage.getItem('fhAllUsers')) || [];
+
+        function saveAll() {
+            localStorage.setItem('fhUser', JSON.stringify(currentUser));
+            localStorage.setItem('fhOrders', JSON.stringify(userOrders));
+            localStorage.setItem('fhAllUsers', JSON.stringify(allUsers));
+        }
+
+        function openModal(id) { new bootstrap.Modal(document.getElementById(id)).show(); }
+
+        function switchModal(newId) {
+            ['loginModal', 'registerModal'].forEach(m => { const i = bootstrap.Modal.getInstance(document
+                    .getElementById(m));
+                if (i) i.hide(); });
+            setTimeout(() => openModal(newId), 300);
+        }
+
+        function register(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPassword').value;
+            const conf = document.getElementById('regConfirmPassword').value;
+            if (!name || !email || !phone || !pass || !conf) return showToast('Preencha todos os campos!', 'error');
+            if (pass !== conf) return showToast('Senhas não coincidem!', 'error');
+            if (pass.length < 6) return showToast('Mínimo 6 caracteres!', 'error');
+            if (allUsers.find(u => u.email === email)) return showToast('Email já cadastrado!', 'error');
+            allUsers.push({ name, email, phone, password: pass, createdAt: new Date().toISOString() });
+            saveAll();
+            showToast('Conta criada! Faça login.', 'success');
+            document.getElementById('registerForm').reset();
+            switchModal('loginModal');
+        }
+
+        function login(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('loginPassword').value;
+            const user = allUsers.find(u => u.email === email && u.password === pass);
+            if (!user) return showToast('Email ou senha incorretos!', 'error');
+            currentUser = { name: user.name, email: user.email, phone: user.phone };
+            saveAll();
+            showToast(`Bem-vindo, ${user.name.split(' ')[0]}!`, 'success');
+            document.getElementById('loginForm').reset();
+            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            updateUI();
+            navigateTo('dashboard');
+        }
+
+        function logout() {
+            currentUser = null;
+            saveAll();
+            showToast('Você saiu.', 'info');
+            updateUI();
+            navigateTo('home');
+        }
+
+        function updateUI() {
+            const authArea = document.getElementById('navAuthArea');
+            const userArea = document.getElementById('navUserArea');
+            if (currentUser) {
+                if (authArea) authArea.style.display = 'none';
+                if (userArea) userArea.style.display = 'inline';
+                document.getElementById('navUserName').textContent = currentUser.name.split(' ')[0];
+                document.getElementById('navAvatar').src =
+                    `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=7c3aed&color=fff&size=28&bold=true`;
+            } else {
+                if (authArea) authArea.style.display = 'inline';
+                if (userArea) userArea.style.display = 'none';
+            }
+        }
+
+        function navigateTo(name) {
+            if (['dashboard', 'new-order', 'orders'].includes(name) && !currentUser) {
+                showToast('Faça login primeiro!', 'info');
+                return openModal('loginModal');
+            }
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(name + '-page') || document.getElementById('home-page');
+            if (target) target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            loadPage(name);
+        }
+
+        function loadPage(name) {
+            if (name === 'home') populatePublicServices();
+            if (name === 'dashboard') populateDashboard();
+            if (name === 'services') populateServicesPage();
+            if (name === 'orders') populateOrders();
+            if (name === 'new-order') filterServices();
+        }
+
+        function populatePublicServices() {
+            const grid = document.getElementById('publicServicesGrid');
+            if (!grid) return;
+            const cats = [...new Set(mockServices.map(s => s.category))];
+            grid.innerHTML = cats.map(c => `
+                <div class="col-md-3 col-sm-4 col-6">
+                    <div class="card p-3 text-center h-100 cursor-pointer" onclick="filterByCategory('${c}')">
+                        <h6 class="text-light mb-1">${c}</h6>
+                        <small class="text-muted">${mockServices.filter(s=>s.category===c).length} serviços</small>
+                    </div>
+                </div>`).join('');
+        }
+
+        function filterByCategory(cat) {
+            navigateTo('services');
+            setTimeout(() => {
+                const filter = document.getElementById('serviceFilter');
+                if (filter) { filter.value = cat;
+                    filterServicesTable(); }
+            }, 300);
+        }
+
+        function populateServicesPage() {
+            const filter = document.getElementById('serviceFilter');
+            if (filter) {
+                const cats = [...new Set(mockServices.map(s => s.category))];
+                filter.innerHTML = '<option value="all">Todas as Plataformas</option>' + cats.map(c =>
+                    `<option value="${c}">${c}</option>`).join('');
+            }
+            renderServicesGrid('all');
+        }
+
+        function renderServicesGrid(cat) {
+            const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+            const data = cat === 'all' ? mockServices : mockServices.filter(s => s.category === cat);
+            grid.innerHTML = data.map((s, i) => `
+                <div class="service-item">
+                    <div>
+                        <h6 class="text-light mb-1">${s.category} — ${s.name}</h6>
+                        <small class="text-muted">${s.desc}</small>
+                        <div class="mt-1"><span class="text-muted small">Mín: ${s.min} • Máx: ${s.max.toLocaleString()}</span></div>
+                    </div>
+                    <div class="text-end">
+                        <div class="price">R$ ${s.price.toFixed(2)} <small>/1000</small></div>
+                        <button class="btn btn-sm btn-purple mt-2" onclick="selectService(${mockServices.indexOf(s)})">Comprar</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function filterServicesTable() {
+            const cat = document.getElementById('serviceFilter')?.value || 'all';
+            renderServicesGrid(cat);
+        }
+
+        function getCompletedInfo() {
+            const now = new Date();
+            const completedOrders = userOrders.filter(o => o.status === 'completed' && o.completedAt);
+            const lastHour = completedOrders.filter(o => {
+                const completedDate = new Date(o.completedAt);
+                return (now - completedDate) < 3600000;
+            }).length;
+            if (lastHour > 0) {
+                return `+${lastHour} na última hora`;
+            }
+            return '';
+        }
+
+        function populateDashboard() {
+            document.getElementById('dashTotalOrders').textContent = userOrders.length;
+            const completedCount = userOrders.filter(o => o.status === 'completed').length;
+            document.getElementById('dashCompleted').textContent = completedCount;
+            document.getElementById('dashCompletedInfo').textContent = getCompletedInfo();
+            document.getElementById('dashProcessing').textContent = userOrders.filter(o => o.status === 'processing')
+                .length;
+            document.getElementById('dashPending').textContent = userOrders.filter(o => o.status === 'pending').length;
+            const tbody = document.getElementById('dashRecentOrders');
+            tbody.innerHTML = userOrders.slice(-5).reverse().map(o => `
+                <tr>
+                    <td><strong>${o.id}</strong></td>
+                    <td>${o.service}</td>
+                    <td><small>${o.link}</small></td>
+                    <td>${o.qty.toLocaleString()}</td>
+                    <td>R$ ${o.total.toFixed(2)}</td>
+                    <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+                    <td><small>${o.date}</small></td>
+                </tr>
+            `).join('') ||
+                '<tr><td colspan="7" class="text-center text-muted py-3">Nenhum pedido realizado ainda.</td></tr>';
+        }
+
+        function populateOrders() {
+            renderOrdersTable('all');
+        }
+
+        function renderOrdersTable(status) {
+            const tbody = document.getElementById('ordersTableBodyLogado');
+            if (!tbody) return;
+            const data = status === 'all' ? [...userOrders].reverse() : userOrders.filter(o => o.status === status)
+                .reverse();
+            tbody.innerHTML = data.map(o => `
+                <tr>
+                    <td><strong>${o.id}</strong></td>
+                    <td><small>${o.date}</small></td>
+                    <td>${o.service}</td>
+                    <td><small>${o.link}</small></td>
+                    <td>${o.qty.toLocaleString()}</td>
+                    <td>R$ ${o.total.toFixed(2)}</td>
+                    <td><span class="status-badge status-${o.status}">${o.status}</span></td>
+                </tr>
+            `).join('') || '<tr><td colspan="7" class="text-center text-muted py-3">Nenhum pedido encontrado.</td></tr>';
+        }
+
+        function filterOrders() {
+            const status = document.getElementById('orderStatusFilter')?.value || 'all';
+            renderOrdersTable(status);
+        }
+
+        function filterServices() {
+            const catSelect = document.getElementById('serviceCategory');
+            const sel = document.getElementById('serviceSelect');
+            if (!catSelect || !sel) return;
+            const cats = [...new Set(mockServices.map(s => s.category))];
+            catSelect.innerHTML = '<option value="">Selecione a plataforma</option>' + cats.map(c =>
+                `<option value="${c}">${c}</option>`).join('');
+            catSelect.onchange = function() {
+                const v = this.value;
+                sel.innerHTML = '<option value="">Selecione o serviço</option>' + (v ? mockServices.filter(s => s
+                    .category === v).map((s, i) =>
+                    `<option value="${mockServices.indexOf(s)}">${s.name} — R$ ${s.price.toFixed(2)}/1000</option>`
+                    ).join('') : '');
+                updateServiceDetails();
+            };
+        }
+
+        function updateServiceDetails() {
+            const idx = parseInt(document.getElementById('serviceSelect')?.value);
+            const s = mockServices[idx];
+            const div = document.getElementById('serviceDetails');
+            if (s && div) {
+                div.innerHTML = `
+                    <h6 class="text-light">${s.category} — ${s.name}</h6>
+                    <p class="text-muted small">${s.desc}</p>
+                    <hr style="border-color:var(--border-subtle);">
+                    <div class="d-flex justify-content-between mb-1"><span>Preço por 1000:</span><strong class="text-purple">R$ ${s.price.toFixed(2)}</strong></div>
+                    <div class="d-flex justify-content-between mb-1"><span>Mínimo:</span><strong>${s.min}</strong></div>
+                    <div class="d-flex justify-content-between"><span>Máximo:</span><strong>${s.max.toLocaleString()}</strong></div>`;
+                calculateTotal();
+            } else if (div) {
+                div.innerHTML = '<p class="text-muted text-center">Selecione um serviço para ver os detalhes.</p>';
+                document.getElementById('orderTotal').value = '0.00';
+                document.getElementById('submitPrice').textContent = '0.00';
+            }
+        }
+
+        function calculateTotal() {
+            const idx = parseInt(document.getElementById('serviceSelect')?.value);
+            const qty = parseInt(document.getElementById('orderQuantity')?.value) || 0;
+            const s = mockServices[idx];
+            if (s && qty > 0) {
+                const total = (s.price / 1000) * qty;
+                document.getElementById('orderTotal').value = total.toFixed(2);
+                document.getElementById('submitPrice').textContent = total.toFixed(2);
+            } else {
+                document.getElementById('orderTotal').value = '0.00';
+                document.getElementById('submitPrice').textContent = '0.00';
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            if (!currentUser) return showToast('Faça login!', 'error');
+            const idx = parseInt(document.getElementById('serviceSelect')?.value);
+            const link = document.getElementById('orderLink')?.value;
+            const qty = parseInt(document.getElementById('orderQuantity')?.value) || 0;
+            if (isNaN(idx) || !link || !qty) return showToast('Preencha todos os campos!', 'error');
+            const s = mockServices[idx];
+            const total = (s.price / 1000) * qty;
+            const order = {
+                id: '#FH' + Date.now().toString(36).toUpperCase(),
+                date: new Date().toLocaleString('pt-BR'),
+                service: `${s.category} - ${s.name}`,
+                link,
+                qty,
+                total,
+                status: 'pending',
+                completedAt: null
+            };
+            userOrders.push(order);
+            saveAll();
+            showToast(`Pedido criado! Total: R$ ${total.toFixed(2)}`, 'success');
+            document.getElementById('newOrderForm').reset();
+            document.getElementById('orderTotal').value = '0.00';
+            document.getElementById('submitPrice').textContent = '0.00';
+            document.getElementById('serviceDetails').innerHTML =
+                '<p class="text-muted text-center">Selecione um serviço para ver os detalhes.</p>';
+            updateUI();
+        }
+
+        function selectService(idx) {
+            if (!currentUser) { showToast('Faça login!', 'info'); return openModal('loginModal'); }
+            navigateTo('new-order');
+            setTimeout(() => {
+                const cat = document.getElementById('serviceCategory');
+                const sel = document.getElementById('serviceSelect');
+                if (cat && sel) {
+                    cat.value = mockServices[idx].category;
+                    cat.onchange();
+                    sel.value = idx;
+                    updateServiceDetails();
+                }
+            }, 300);
+        }
+
+        function showToast(msg, type = 'info') {
+            const colors = { success: '#10b981', error: '#ef4444', info: '#8b5cf6' };
+            Toastify({
+                text: msg,
+                duration: 3000,
+                gravity: 'top',
+                position: 'right',
+                style: { background: colors[type] || colors.info, borderRadius: '12px', fontWeight: '600' }
+            }).showToast();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            populatePublicServices();
+            filterServices();
+            // Simulação de processamento de pedidos
+            setInterval(() => {
+                let changed = false;
+                const now = new Date();
+                userOrders.forEach(o => {
+                    if (o.status === 'pending' && Math.random() < 0.2) {
+                        o.status = 'processing';
+                        changed = true;
+                    } else if (o.status === 'processing' && Math.random() < 0.12) {
+                        o.status = 'completed';
+                        o.completedAt = now.toISOString();
+                        changed = true;
+                    }
+                });
+                if (changed) {
+                    saveAll();
+                    // Atualiza dashboard se estiver visível
+                    if (document.getElementById('dashboard-page')?.classList.contains('active')) {
+                        populateDashboard();
+                    }
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
